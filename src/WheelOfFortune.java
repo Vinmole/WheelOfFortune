@@ -1,13 +1,77 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class WheelOfFortune {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String[] words = {"JAVA", "COMPUTER", "KEYBOARD", "PROGRAM", "ARRAY", "LOOP"};
+        String word = words[(int) (Math.random() * words.length)];
+
+        boolean[] open = new boolean[word.length()];
+        String used = "";
+        int attempts = 6;
+        int score = 0;
+
+        while (attempts > 0) {
+            // print word
+            for (int i = 0; i < word.length(); i++) {
+                if (open[i]) {
+                    System.out.print(word.charAt(i) + " ");
+                } else {
+                    System.out.print("_ ");
+                }
+            }
+            System.out.println();
+            System.out.println("Score: " + score + "  Attempts: " + attempts);
+
+            // check if all letters are open
+            boolean win = true;
+            for (int i = 0; i < open.length; i++) {
+                if (!open[i]) {
+                    win = false;
+                }
+            }
+            if (win) {
+                break;
+            }
+
+            System.out.print("Guess: ");
+            String s = sc.nextLine();
+
+            if (s.length() != 1 || s.charAt(0) < 'A' || s.charAt(0) > 'Z') {
+                System.out.println("Wrong input, enter one letter A-Z");
+                continue;
+            }
+            char c = s.charAt(0);
+
+            if (used.indexOf(c) != -1) {
+                System.out.println("You already used this letter");
+                continue;
+            }
+            used = used + c;
+
+            int count = 0;
+            for (int i = 0; i < word.length(); i++) {
+                if (word.charAt(i) == c) {
+                    open[i] = true;
+                    count++;
+                }
+            }
+
+            if (count > 0) {
+                score = score + count * 10;
+                System.out.println("Yes! +" + (count * 10));
+            } else {
+                attempts--;
+                System.out.println("No such letter");
+            }
+        }
+
+        if (attempts > 0) {
+            System.out.println("You win!");
+        } else {
+            System.out.println("You lose!");
+        }
+        System.out.println("Word: " + word);
+        System.out.println("Score: " + score);
     }
-}
